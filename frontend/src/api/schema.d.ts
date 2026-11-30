@@ -4470,6 +4470,7 @@ export interface components {
       /** Description */
       description: string
       device_naming: components['schemas']['DeviceNaming']
+      effective_number_sequence: components['schemas']['RefOut'] | null
       effective_team: components['schemas']['TeamRefOut'] | null
       /** Holds Accessories */
       holds_accessories: boolean

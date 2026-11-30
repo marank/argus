@@ -67,7 +67,7 @@ Categories group models, e.g. "Notebooks" or "Headsets", and control a lot of be
 | Name of the identifier | **No** |
 
 ::: warning Caution
-Number sequences are not inherited. A subcategory without its own sequence gets numbers from the general inventory sequence (`INV-000001`). So set the sequence on every category that contains devices, or directly on the model.
+Number sequences are not inherited. A subcategory without its own sequence gets numbers from the general inventory sequence (`INV-000001`). So set the sequence on every category that contains devices, or directly on the model. For categories without a sequence of their own, the **Number sequence** column shows the general sequence, set apart with a note.
 :::
 
 ### Components

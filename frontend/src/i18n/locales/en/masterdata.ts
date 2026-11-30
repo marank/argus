@@ -167,6 +167,8 @@ export default {
     inheritedFromParentDepartment: 'Taken over from the parent department',
     inheritedCategoryTeam: 'Taken over from the parent category, or the default team',
     inheritedModelTeam: 'Taken over from the category, or the default team',
+    categoryGeneralSequence:
+      'The general asset sequence: subcategories do not take over the sequence of the category above',
     inheritedSequence: 'Taken over from the category or the general asset sequence',
     trackingHelp:
       'Individual devices: with serial number and history. Consumables: by quantity. Software: as licenses.',

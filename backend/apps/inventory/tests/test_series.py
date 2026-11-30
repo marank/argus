@@ -83,6 +83,17 @@ def test_models_show_the_sequence_that_applies(it_client):
     assert sx58["effective_number_sequence"]["name"] == "Assets"
 
 
+def test_categories_show_the_sequence_that_applies(it_client):
+    Category.objects.create(name="Holsters", code="holsters", parent=Category.objects.get(code="mde"))
+    items = {c["code"]: c for c in it_client.get("/api/masterdata/categories?page_size=200").json()["items"]}
+    assert items["mde"]["effective_number_sequence"]["name"] == "Mobile data terminals"
+    # A subcategory does not take over its parent's sequence: the general one applies.
+    assert items["holsters"]["number_sequence"] is None
+    assert items["holsters"]["effective_number_sequence"]["name"] == "Assets"
+    # Software gets no inventory numbers.
+    assert items["office-software"]["effective_number_sequence"] is None
+
+
 def test_series_needs_a_number_sequence(it_client):
     unnumbered = AssetModel.objects.filter(category__code="consumables").first()
     assert unnumbered is not None

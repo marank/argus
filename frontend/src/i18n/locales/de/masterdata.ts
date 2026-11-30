@@ -168,6 +168,8 @@ export default {
     inheritedFromParentDepartment: 'Übernommen von der übergeordneten Abteilung',
     inheritedCategoryTeam: 'Übernommen von der übergeordneten Kategorie bzw. das Standard-Team',
     inheritedModelTeam: 'Übernommen von der Kategorie bzw. das Standard-Team',
+    categoryGeneralSequence:
+      'Die allgemeine Serie für Assets: Unterkategorien übernehmen die Serie der übergeordneten Kategorie nicht',
     inheritedSequence: 'Übernommen von der Kategorie bzw. allgemein für Assets',
     trackingHelp:
       'Einzelgeräte: mit Seriennummer und Historie. Verbrauchsmaterial: nach Menge. Software: über Lizenzen.',

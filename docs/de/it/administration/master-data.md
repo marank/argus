@@ -67,7 +67,7 @@ Kategorien gruppieren Modelle, z. B. „Notebooks“ oder „Headsets“, und st
 | Name der Kennung | **Nein** |
 
 ::: warning Achtung
-Nummernserien werden nicht vererbt. Eine Unterkategorie ohne eigene Serie bekommt Nummern aus der allgemeinen Inventarserie (`INV-000001`). Hinterlegen Sie die Serie deshalb bei jeder Kategorie, die Geräte enthält, oder direkt am Modell.
+Nummernserien werden nicht vererbt. Eine Unterkategorie ohne eigene Serie bekommt Nummern aus der allgemeinen Inventarserie (`INV-000001`). Hinterlegen Sie die Serie deshalb bei jeder Kategorie, die Geräte enthält, oder direkt am Modell. Die Spalte **Nummernserie** zeigt bei Kategorien ohne eigene Serie die allgemeine Serie, abgesetzt mit dem Hinweis darauf.
 :::
 
 ### Komponenten

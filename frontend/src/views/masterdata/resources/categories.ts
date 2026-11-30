@@ -50,7 +50,12 @@ export default defineResource<Schemas['CategoryOut']>({
       hidden: true,
       label: 'masterdata.fields.numberSequence',
       width: 200,
-      render: (c) => c.number_sequence?.name ?? '—',
+      render: (c) =>
+        ownOrInherited(
+          c.number_sequence?.name,
+          c.effective_number_sequence?.name,
+          t('masterdata.fields.categoryGeneralSequence'),
+        ),
     },
     {
       key: 'device_naming',

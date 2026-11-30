@@ -5069,6 +5069,16 @@
           "device_naming": {
             "$ref": "#/components/schemas/DeviceNaming"
           },
+          "effective_number_sequence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RefOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "effective_team": {
             "anyOf": [
               {
@@ -5189,6 +5199,7 @@
           "description",
           "icon",
           "number_sequence",
+          "effective_number_sequence",
           "device_naming",
           "name_sequence",
           "is_requestable",
