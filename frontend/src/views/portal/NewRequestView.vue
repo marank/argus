@@ -98,9 +98,13 @@ function prefill(earlier: Schemas['AssetRequestOut']) {
       : item.asset_model
         ? `m${item.asset_model.id}`
         : `c${item.category!.id}`
+    // A whole group is named as the catalog names it now (its model choice may have changed).
+    const group = key.startsWith('c')
+      ? catalog.value?.find((c) => c.id === item.category!.id)
+      : undefined
     return {
       key,
-      label: itemLabel(item),
+      label: group ? anyModelLabel(group) : itemLabel(item),
       category: item.asset_model ? undefined : item.category?.id,
       asset_model: item.asset_model?.id,
       description: item.description || undefined,

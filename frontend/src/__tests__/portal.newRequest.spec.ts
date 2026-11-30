@@ -453,6 +453,37 @@ describe('NewRequestView', () => {
       expect(addButtonOf('MacBook Air').closest('.option')!.textContent).toContain('14 inch')
     })
 
+    it('describes subgroups and accessories offered as "any model" with their own description', async () => {
+      api.catalog.mockResolvedValue([
+        catalogCategory({ id: 'c-scan', name: 'Scanners', description: 'Pick one per desk' }),
+        catalogCategory({
+          id: 'c-cordless',
+          name: 'Cordless scanners',
+          item_name: 'Cordless scanner',
+          parent_id: 'c-scan',
+          model_choice: 'any_only',
+          description: 'Order a base station with it',
+          models: [catalogModel({ id: 'm-1472', full_name: 'Voyager 1472g' })],
+        }),
+        catalogCategory({
+          id: 'c-base',
+          name: 'Base stations',
+          item_name: 'Base station',
+          parent_id: 'c-scan',
+          model_choice: 'any_only',
+          holds_accessories: true,
+          description: 'Charges and connects the scanner',
+          models: [catalogModel({ id: 'm-ccb', full_name: 'CCB01' })],
+        }),
+      ])
+      await open()
+      const row = (label: string) => addButtonOf(label).closest('.option')!.textContent
+      expect(row('Cordless scanner')).toContain('Order a base station with it')
+      // The label names the group already: no second line repeating it.
+      expect(row('Cordless scanner')).not.toContain('Cordless scanners')
+      expect(row('Base station')).toContain('Charges and connects the scanner')
+    })
+
     it('offers only "any model" where IT picks the model', async () => {
       api.catalog.mockResolvedValue([
         catalogCategory({
@@ -464,11 +495,12 @@ describe('NewRequestView', () => {
         }),
       ])
       await open()
-      expect(bodyText()).toContain('Scanner · any model')
+      // Nothing to tell apart: the item name stands alone.
+      expect(addButtonOf('Scanner').closest('.option')!.textContent).not.toContain('any model')
       expect(bodyText()).not.toContain('Handtec HT60')
       // Searching for the model finds the group instead.
       await typeInto(document.body.querySelector<HTMLInputElement>('.search input'), 'HT60')
-      expect(bodyText()).toContain('Scanner · any model')
+      expect(addButtonOf('Scanner').closest('.option')!.textContent).toContain('Scanner')
       expect(bodyText()).not.toContain('Handtec HT60')
     })
 

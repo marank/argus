@@ -22,7 +22,7 @@ Choose a category or search directly, e.g. for "Headset". Depending on the categ
 - **A specific model**: you decide the model.
 - **Something else from {category}**: you describe what you need. IT reviews the request.
 
-IT decides which options a category offers. For some categories IT always chooses the model, for others (e.g. toner) you have to choose a specific model.
+IT decides which options a category offers. For some categories IT always chooses the model; there only the name appears, e.g. "Hand scanner", without "any model". For others (e.g. toner) you have to choose a specific model.
 
 Use **+** and **−** to set the quantity. You can add a **Note** to each item.
 

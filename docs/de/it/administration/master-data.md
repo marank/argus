@@ -41,9 +41,10 @@ Kategorien gruppieren Modelle, z. B. „Notebooks“ oder „Headsets“, und st
 | Feld | Bedeutung |
 | --- | --- |
 | **Name (Plural)** | z. B. „Notebooks“ |
-| **Einzelbezeichnung** | Im Self-Service als „Notebook · beliebiges Modell“ |
+| **Einzelbezeichnung** | Im Self-Service als „Notebook · beliebiges Modell“, bei **Nur beliebiges Modell** nur „Notebook“ |
 | **Typ** | **Hardware** oder **Software**. Unterkategorien haben denselben Typ wie die übergeordnete. |
 | **Übergeordnet** | Für Unterkategorien |
+| **Beschreibung** | Im Self-Service unter der Überschrift der Kategorie, bei Unterkategorien und Zubehör unter der Zeile „beliebiges Modell“ |
 | **Name der Kennung** | Wie das Feld „Kennung“ bei Geräten heißt, z. B. „CN“ |
 | **Nummernserie** | Für die Inventarnummern neuer Geräte |
 | **Name neuer Geräte** | **Kein Name**, **Aus einer Nummernserie** oder **Wie die Inventarnummer**, siehe [Gerätenamen](../devices#geratenamen) |

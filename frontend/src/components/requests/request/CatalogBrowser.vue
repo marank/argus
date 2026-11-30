@@ -227,7 +227,7 @@ const results = computed<CatalogOption[]>(() => {
               v-for="option in results"
               :key="option.key"
               :label="option.model ? option.model.full_name : anyModelLabel(option.category)"
-              :hint="option.model ? option.category.name : undefined"
+              :hint="option.model ? option.category.name : option.category.description || undefined"
               :counts="optionCounts(option.category, option.model)"
               :in-cart="cartCounts[option.key] ?? 0"
               @add="emit('add', option.category, option.model)"

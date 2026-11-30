@@ -30,6 +30,13 @@ describe('request item labels', () => {
     expect(anyModelLabel({ name: 'Headsets' })).toBe('Headsets · any model')
   })
 
+  it('names only the item where IT always picks the model', () => {
+    expect(anyModelLabel({ ...laptops, model_choice: 'any_only' })).toBe('Laptop')
+    expect(anyModelLabel({ ...laptops, model_choice: 'any_or_specific' })).toBe(
+      'Laptop · any model',
+    )
+  })
+
   it('says "any model" for plain category requests', () => {
     expect(itemLabel(item({ category: laptops }))).toBe('Laptop · any model')
   })

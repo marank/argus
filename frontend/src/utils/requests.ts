@@ -1,9 +1,19 @@
 import type { Schemas } from '@/api/types'
 import { i18n } from '@/i18n'
 
-/** "Laptop · any model": the singular item name, falling back to the category name. */
-export function anyModelLabel(category: { name: string; item_name?: string }): string {
-  return i18n.global.t('requests.new.any', { item: category.item_name || category.name })
+/**
+ * "Laptop · any model": the singular item name, falling back to the category name. Where IT
+ * always picks the model (catalog categories with "any model only") there is nothing to tell
+ * apart, so the item name stands alone.
+ */
+export function anyModelLabel(category: {
+  name: string
+  item_name?: string
+  model_choice?: Schemas['ModelChoice']
+}): string {
+  const item = category.item_name || category.name
+  if (category.model_choice === 'any_only') return item
+  return i18n.global.t('requests.new.any', { item })
 }
 
 /** "Laptop · any model" for category requests, otherwise the model name. */

@@ -22,7 +22,7 @@ Wählen Sie eine Kategorie oder suchen Sie direkt, z. B. nach „Headset“. Je 
 - **Bestimmtes Modell**: Sie legen das Modell fest.
 - **Etwas anderes aus {Kategorie}**: Sie beschreiben, was Sie brauchen. Die IT prüft den Wunsch.
 
-Welche Möglichkeiten eine Kategorie bietet, legt die IT fest. Bei manchen Kategorien wählt immer die IT das Modell, bei anderen (z. B. Toner) müssen Sie ein bestimmtes Modell wählen.
+Welche Möglichkeiten eine Kategorie bietet, legt die IT fest. Bei manchen Kategorien wählt immer die IT das Modell; dort steht nur die Bezeichnung, z. B. „Handscanner“, ohne „beliebiges Modell“. Bei anderen (z. B. Toner) müssen Sie ein bestimmtes Modell wählen.
 
 Mit **+** und **−** legen Sie die Menge fest. Zu jedem Artikel können Sie einen **Hinweis** hinterlegen.
 

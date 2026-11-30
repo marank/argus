@@ -41,9 +41,10 @@ Categories group models, e.g. "Notebooks" or "Headsets", and control a lot of be
 | Field | Meaning |
 | --- | --- |
 | **Name (plural)** | e.g. "Notebooks" |
-| **Singular name** | In self-service as "Notebook · any model" |
+| **Singular name** | In self-service as "Notebook · any model", with **Any model only** just "Notebook" |
 | **Type** | **Hardware** or **Software**. Subcategories have the same type as their parent. |
 | **Parent** | For subcategories |
+| **Description** | In self-service below the category's heading; for subcategories and accessories below their "any model" line |
 | **Name of the identifier** | What the "Identifier" field is called on devices, e.g. "CN" |
 | **Number sequence** | For the inventory numbers of new devices |
 | **Name of new devices** | **No name**, **From a number sequence** or **Same as the inventory number**, see [Device names](../devices#device-names) |

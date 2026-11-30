@@ -153,20 +153,29 @@ const accessories = computed<AccessoryGroup[]>(() => {
   )
 })
 
-/** A group's name goes into the hint of its only option instead of a heading of its own. */
+/**
+ * A group's name goes into the hint of its only option instead of a heading of its own; an
+ * "any model" option names its group in the label already.
+ */
+function groupName(group: AccessoryGroup, option: AccessoryOption): string | undefined {
+  return group.options.length === 1 && option.model ? path(group.category) : undefined
+}
+
+/** What the option is: the model's description, or for "any model" the group's. */
+function optionDescription(option: AccessoryOption): string | undefined {
+  return option.model ? option.model.description : option.category.description
+}
+
 function groupHint(group: AccessoryGroup, option: AccessoryOption): string | undefined {
-  return hint(
-    group.options.length === 1 ? path(group.category) : undefined,
-    option.model?.description,
-  )
+  return hint(groupName(group, option), optionDescription(option))
 }
 
 function accessoryHint(group: AccessoryGroup, option: AccessoryOption): string | undefined {
   // Fitting every model of the group goes without saying.
   const narrows = option.fits.length && option.fits.length < props.category.models.length
   return hint(
-    group.options.length === 1 ? path(group.category) : undefined,
-    option.model?.description,
+    groupName(group, option),
+    optionDescription(option),
     narrows ? t('requests.new.fitsTo', { models: option.fits.join(', ') }) : undefined,
   )
 }
