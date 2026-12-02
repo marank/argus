@@ -438,7 +438,7 @@ async function cancel() {
               :availability="itemAvailability"
               @updated="(r) => (assetRequest = r)"
             />
-            <RequestHistory :asset-request="assetRequest" activity-link />
+            <RequestHistory :asset-request="assetRequest" activity-link internal />
           </div>
           <div class="stack">
             <AssignmentCard :asset-request="assetRequest" @updated="(r) => (assetRequest = r)" />

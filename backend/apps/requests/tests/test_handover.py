@@ -77,6 +77,31 @@ def test_delivered_by_it(it_client):
     assert handover["signature"] == ""
 
 
+def test_a_delivery_keeps_no_pickup_place(it_client):
+    asset_request = ready_pickup()
+    assert asset_request.pickup_location_id is not None
+    response = it_client.post(
+        f"/api/requests/{asset_request.pk}/schedule",
+        {
+            "handover_mode": "delivery",
+            "pickup_at": "2026-12-02T11:00:00+01:00",
+            # The form still sends the place chosen for the pickup.
+            "pickup_location": str(asset_request.pickup_location_id),
+            "notify": False,
+        },
+        content_type="application/json",
+    )
+    assert response.status_code == 200, response.content
+    asset_request.refresh_from_db()
+    assert asset_request.pickup_location_id is None
+    event = asset_request.events.order_by("-at").first()
+    assert event is not None
+    assert event.kind == "rescheduled"
+    assert event.data["handover_mode"] == "delivery"
+    assert event.data.get("pickup_location") is None
+    assert event.data["notified"] is False
+
+
 def test_terminal_finds_people_by_name_words_and_number(terminal_client):
     employee = User.objects.get(username="employee")
     employee.employee_number = "4711"

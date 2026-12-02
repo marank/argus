@@ -108,7 +108,7 @@ Sind alle Positionen zugewiesen, schließen Sie mit **Vorbereitung abschließen*
 | **Abholung mit Unterschrift** | Der Mitarbeiter holt die Geräte am [Abholterminal](./terminal) ab und unterschreibt dort. |
 | **Lieferung durch IT** | Die IT bringt die Geräte vorbei und erfasst danach die Ausgabe. |
 
-Dazu legen Sie Termin und **Abholort** fest; bei einer Lieferung nur das Datum. Der Wunschtermin des Mitarbeiters steht im Dialog.
+Dazu legen Sie Termin und **Abholort** fest; bei einer Lieferung nur das Datum, ein zuvor gewählter Abholort entfällt dann. Der Wunschtermin des Mitarbeiters steht im Dialog.
 
 ::: info Gut zu wissen
 Vorgeschlagen wird die nächste volle Stunde. Die Uhrzeit wählen Sie im Feld neben dem Datum in Viertelstunden zwischen 6 und 20 Uhr. Gibt es nur einen Abholort, ist er bereits eingetragen.
@@ -211,7 +211,7 @@ Die schnellste Variante für ein einzelnes Gerät: **Schnellzuweisung** auf der 
 
 Der **Verlauf** einer Anforderung zeigt jeden Schritt mit Datum und Person: Genehmigung, Bestätigung, Zuweisungen, Abschluss der Vorbereitung, Ausgabe, Verlängerungen, Erinnerungen und Rücknahmen. Mitarbeitende sehen nur die für sie relevanten Einträge.
 
-Der Eintrag **Vorbereitung abgeschlossen** nennt die Geräte. Haben andere als die abschließende Person Geräte zugewiesen, steht dort, wer welche zugewiesen hat, z. B. „Zugewiesen von Anna Muster: NB-0012“.
+Der Eintrag **Vorbereitung abgeschlossen** nennt die Übergabe, z. B. „Abholung mit Unterschrift am Mi 2. Dez. um 11:00 · Ort: IT-Büro“, und die Geräte. Ein Glockensymbol mit Strich zeigt der IT, dass der Mitarbeiter nicht benachrichtigt wurde. **Übergabe geändert** zeigt die neue Übergabe genauso. Haben andere als die abschließende Person Geräte zugewiesen, steht dort, wer welche zugewiesen hat, z. B. „Zugewiesen von Anna Muster: NB-0012“.
 
 Jede einzelne Zuweisung und Entfernung, auch während der Vorbereitung, zeigt der [Detailverlauf](./activities#detailverlauf): der Link oben rechts in der Karte **Verlauf**.
 

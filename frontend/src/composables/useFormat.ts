@@ -67,6 +67,17 @@ export function useFormat() {
       const { at, time } = parse(value)
       return withWeekday(at, 'weekdayShort', 'dayMonth', time)
     },
+    /**
+     * Weekday and date, and the time apart, for sentences like "on Wed 2 Dec at 11:00";
+     * `time` is null for a plain date.
+     */
+    weekdayParts: (value: string | Date) => {
+      const { at, time } = parse(value)
+      return {
+        day: withWeekday(at, 'weekdayShort', 'dayMonth', false),
+        time: time ? d(at, 'time') : null,
+      }
+    },
     money: (value: string | number | null | undefined) =>
       value === null || value === undefined || value === '' ? '—' : n(Number(value), 'currency'),
     /** Translate an enum value, e.g. `enumLabel('assetStatus', 'in_use')`. */

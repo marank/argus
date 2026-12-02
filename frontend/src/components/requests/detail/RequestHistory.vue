@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { NCard, NTimeline, NTimelineItem } from 'naive-ui'
+import { BellOff } from '@lucide/vue'
+import { NCard, NTimeline, NTimelineItem, NTooltip } from 'naive-ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
@@ -11,9 +12,14 @@ import { useFormat } from '@/composables/useFormat'
  * What happened to the request, newest first, as the backend recorded it. For IT,
  * `activityLink` links the activity log of the request: every allocation and removal, with who did it.
  */
-const props = defineProps<{ assetRequest: Schemas['AssetRequestOut']; activityLink?: boolean }>()
+const props = defineProps<{
+  assetRequest: Schemas['AssetRequestOut']
+  activityLink?: boolean
+  /** Shown to IT: notes only IT needs, e.g. that the employee was not notified. */
+  internal?: boolean
+}>()
 const { t } = useI18n()
-const { date, dateTime, weekday, enumLabel } = useFormat()
+const { date, dateTime, weekdayParts, enumLabel } = useFormat()
 
 type Event = Schemas['AssetRequestEventOut']
 type Kind = Event['kind']
@@ -89,14 +95,31 @@ const compact = (lines: (string | null | undefined)[]) =>
 const listLine = (key: string, values: string[]) =>
   values.length ? `${t(key)}: ${values.join(', ')}` : null
 
-/** How and where the devices are handed over, for a ready or rescheduled step. */
-const scheduleLine = (d: Schedule) =>
-  joined([
-    d.handover_mode && t(`handover.mode.${d.handover_mode}`),
-    d.pickup_at && weekday(d.pickup_at),
-    d.pickup_location,
-    d.notified === false && t('handover.notNotified'),
-  ])
+/**
+ * How, when and where the devices are handed over, for a ready or rescheduled step:
+ * "Pickup with signature on Wed 2 Dec at 11:00 · Place: IT office". IT brings deliveries, so
+ * they name no place (older steps may still have recorded one).
+ */
+function scheduleLine(d: Schedule): string {
+  const mode = d.handover_mode ? t(`handover.mode.${d.handover_mode}`) : ''
+  let when = mode
+  if (d.pickup_at) {
+    const { day, time } = weekdayParts(d.pickup_at)
+    const key = time ? 'scheduleAt' : 'scheduleOn'
+    when = t(`requests.detail.event.${key}`, { mode, day, time }).trim()
+  }
+  const place =
+    d.pickup_location && d.handover_mode !== 'delivery'
+      ? t('requests.detail.event.place', { place: d.pickup_location })
+      : null
+  return joined([when, place])
+}
+
+/** IT left the employee uninformed: worth a quiet mark for IT, nothing for the employee. */
+const notNotified = (event: Event) =>
+  !!props.internal &&
+  (event.kind === 'ready' || event.kind === 'rescheduled') &&
+  event.data.notified === false
 
 /** Prepared by more than the person who finished it: who allocated what. */
 function allocationLines(d: Schedule): (string | null)[] {
@@ -204,6 +227,15 @@ function details(entry: Entry): string[] {
         </template>
         <div v-for="(line, index) in details(entry)" :key="index" class="detail">
           {{ line }}
+          <!-- The schedule comes first; the mark belongs to it. -->
+          <NTooltip v-if="index === 0 && notNotified(entry.event)">
+            <template #trigger>
+              <span class="not-notified" role="img" :aria-label="t('handover.notNotified')">
+                <BellOff :size="13" :stroke-width="1.75" />
+              </span>
+            </template>
+            {{ t('handover.notNotified') }}
+          </NTooltip>
         </div>
       </NTimelineItem>
     </NTimeline>
@@ -216,6 +248,13 @@ function details(entry: Entry): string[] {
 }
 .by {
   font-weight: 400;
+}
+.not-notified {
+  display: inline-flex;
+  margin-left: 4px;
+  vertical-align: -2px;
+  color: var(--ar-text-subtle);
+  cursor: help;
 }
 .detail {
   font-size: 12.5px;

@@ -19,7 +19,7 @@ export default {
   skipCheckHint: 'Das Terminal beginnt direkt mit „Wer holt ab?“.',
   notify: 'Mitarbeiter benachrichtigen',
   notifyHint: 'Er erhält eine Nachricht mit Termin und Ort, sofern er sie nicht abgeschaltet hat.',
-  notNotified: 'Mitarbeiter nicht benachrichtigt',
+  notNotified: 'Der Mitarbeiter wurde nicht benachrichtigt.',
   notifyChangeHint:
     'Er erhält eine Nachricht mit der geänderten Übergabe, sofern er sie nicht abgeschaltet hat.',
   checkSkipped: 'Die Geräteprüfung wird übersprungen.',

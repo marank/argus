@@ -19,7 +19,7 @@ export default {
   skipCheckHint: 'The terminal starts with “Who collects?”.',
   notify: 'Notify the employee',
   notifyHint: 'They get a message with date and place, unless they switched it off.',
-  notNotified: 'Employee not notified',
+  notNotified: 'The employee was not notified.',
   notifyChangeHint: 'They get a message with the changed handover, unless they switched it off.',
   checkSkipped: 'The device check is skipped.',
   withoutCheck: 'without device check',

@@ -108,7 +108,7 @@ Once all lines are allocated, **Finish preparation** completes the preparation a
 | **Pickup with signature** | The employee collects the devices at the [pickup terminal](./terminal) and signs there. |
 | **Delivered by IT** | IT brings the devices over and then records the hand-out. |
 
-You also set the date, time and **Pickup location**; for a delivery, only the date. The employee's preferred date is shown in the dialog.
+You also set the date, time and **Pickup location**; for a delivery, only the date, and a pickup location chosen before is dropped. The employee's preferred date is shown in the dialog.
 
 ::: info Good to know
 The next full hour is suggested. You choose the time in the field next to the date, in quarter hours between 6:00 and 20:00. If there is only one pickup location, it is already filled in.
@@ -211,7 +211,7 @@ The fastest option for a single device: **Quick assignment** on the page of a de
 
 The **History** of a request shows every step with date and person: approval, confirmation, allocations, finishing the preparation, hand-out, extensions, reminders and returns. Employees see only the entries relevant to them.
 
-The entry **Preparation finished** lists the devices. If people other than the one who finished it allocated devices, it says who allocated which, e.g. "Allocated by Anna Smith: NB-0012".
+The entry **Preparation finished** names the handover, e.g. "Pickup with signature on Wed Dec 2 at 11:00 · Place: IT office", and lists the devices. A crossed-out bell shows IT that the employee was not notified. **Handover changed** shows the new handover the same way. If people other than the one who finished it allocated devices, it says who allocated which, e.g. "Allocated by Anna Smith: NB-0012".
 
 Every single allocation and removal, also during the preparation, is in the [detailed history](./activities#detailed-history): the link at the top right of the **History** card.
 

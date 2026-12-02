@@ -84,21 +84,50 @@ describe('RequestHistory', () => {
     expect(entry!.title).toBe('2 allocations removed · Max IT')
   })
 
-  it('shows the planned handover when marked ready, and if the employee was not told', () => {
+  it('says how, when and where the devices are handed over when marked ready', () => {
     const [entry] = history(
       event('ready', {
         ...NO_SCHEDULE,
         items: ['INV-001'],
         handover_mode: 'pickup',
+        pickup_at: '2026-12-02T11:00:00',
         pickup_location: 'HQ / IT desk',
-        notified: false,
       }),
     )
     expect(entry!.title).toBe('Preparation finished · Max IT')
-    expect(entry!.lines).toEqual([
-      'Pickup with signature · HQ / IT desk · Employee not notified',
-      'INV-001',
-    ])
+    expect(entry!.lines[0]).toMatch(
+      /^Pickup with signature on \S+ .+ at 11:00( AM)? · Place: HQ \/ IT desk$/,
+    )
+    expect(entry!.lines[1]).toBe('INV-001')
+  })
+
+  it('names no place for a delivery, even where an older step recorded one', () => {
+    const [entry] = history(
+      event('rescheduled', {
+        ...NO_SCHEDULE,
+        handover_mode: 'delivery',
+        pickup_at: '2026-12-02',
+        pickup_location: 'HQ / IT desk',
+      }),
+    )
+    expect(entry!.lines[0]).toMatch(/^Delivered by IT on \S+ [^·]+$/)
+    expect(entry!.lines[0]).not.toContain(' at ')
+  })
+
+  it('marks for IT only that the employee was not notified', () => {
+    const ready = event('ready', { ...NO_SCHEDULE, handover_mode: 'pickup', notified: false })
+    const mark = '.not-notified'
+    const forIt = mount(RequestHistory, {
+      props: { assetRequest: makeRequest({ events: [ready] }), internal: true },
+      global: { plugins: [i18n] },
+    })
+    expect(forIt.find(mark).attributes('aria-label')).toBe('The employee was not notified.')
+    expect(forIt.find('.detail').text()).toBe('Pickup with signature')
+    const forEmployee = mount(RequestHistory, {
+      props: { assetRequest: makeRequest({ events: [ready] }) },
+      global: { plugins: [i18n] },
+    })
+    expect(forEmployee.find(mark).exists()).toBe(false)
   })
 
   it('names who allocated what when others prepared it too', () => {

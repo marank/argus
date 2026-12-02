@@ -451,6 +451,7 @@ def reschedule(
     asset_request.pickup_location_id = pickup_location_id
     if handover_mode:
         asset_request.handover_mode = handover_mode
+    _drop_place_for_delivery(asset_request)
     # The employee hears of the handover once it is ready; before that there is nothing to correct.
     ready = asset_request.status == AssetRequestStatus.READY
     if ready and notify:
@@ -467,6 +468,12 @@ def reschedule(
     if ready and notify:
         notifications.request_rescheduled(asset_request)
     return asset_request
+
+
+def _drop_place_for_delivery(asset_request: AssetRequest) -> None:
+    """IT brings the devices: a pickup place left from before would only mislead."""
+    if asset_request.handover_mode == AssetRequest.HandoverMode.DELIVERY:
+        asset_request.pickup_location = None
 
 
 def _require_handover_plan(asset_request: AssetRequest) -> None:
@@ -933,6 +940,7 @@ def mark_ready(
         asset_request.pickup_at = pickup_at
     if pickup_location_id is not KEEP:
         asset_request.pickup_location_id = pickup_location_id
+    _drop_place_for_delivery(asset_request)
     asset_request.skip_device_check = skip_device_check
     if notify and _has_physical(asset_request):
         _require_handover_plan(asset_request)
