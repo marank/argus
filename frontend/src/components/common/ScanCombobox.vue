@@ -31,12 +31,17 @@ const arrowed = ref(false)
  */
 const typing = ref(false)
 
-/** Naive clears to null after an option was picked. */
+/**
+ * Naive clears to null after an option was picked. Works with `value`, not `code`: while the
+ * parent holds the model, `code` reads the old text until the parent has re-rendered, and the
+ * search would run one keystroke behind ("S00" for "S001").
+ */
 function onInput(value: string | null) {
-  code.value = value ?? ''
+  const typed = value ?? ''
+  code.value = typed
   arrowed.value = false
-  typing.value = Boolean(code.value.trim())
-  void search(code.value.trim())
+  typing.value = Boolean(typed.trim())
+  void search(typed.trim())
 }
 
 /**
