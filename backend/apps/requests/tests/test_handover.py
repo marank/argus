@@ -92,7 +92,8 @@ def test_a_delivery_keeps_no_pickup_place(it_client):
         content_type="application/json",
     )
     assert response.status_code == 200, response.content
-    asset_request.refresh_from_db()
+    # Read afresh: mypy still holds the place asserted above.
+    asset_request = AssetRequest.objects.get(pk=asset_request.pk)
     assert asset_request.pickup_location_id is None
     event = asset_request.events.order_by("-at").first()
     assert event is not None

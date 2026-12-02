@@ -91,6 +91,7 @@ describe('categories resource', () => {
     path: ['MDEs'],
     team: null,
     effective_team: null,
+    effective_number_sequence: { id: 's1', name: 'MDE numbers' },
     ...overrides,
   })
   const rows = [
@@ -101,6 +102,7 @@ describe('categories resource', () => {
       item_name: '',
       identifier_label: '',
       number_sequence: null,
+      effective_number_sequence: null,
       parent: { id: 'c0', name: 'Software' },
       path: ['Software', 'Office'],
       needs_approval: true,
