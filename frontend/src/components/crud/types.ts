@@ -2,6 +2,7 @@ import type { Component, VNodeChild } from 'vue'
 import type { Schemas } from '@/api/types'
 
 import type { Id, ListParams, Page } from '@/types/common'
+import type { TreeOptions } from '@/utils/tree'
 
 interface BaseField {
   key: string
@@ -37,6 +38,8 @@ export type FieldDef = BaseField &
         display: (item: any) => string
         params?: ListParams
         multiple?: boolean
+        /** Records forming a tree, e.g. categories: listed indented below their parent. */
+        tree?: TreeOptions<any>
         /** The currently selected related record(s) of a row, for the label. */
         initial?: (row: any) => any
       }
@@ -79,6 +82,7 @@ export interface FilterDef {
   values?: string[]
   fetcher?: (params: ListParams) => Promise<Page<any>>
   display?: (item: any) => string
+  tree?: TreeOptions<any>
 }
 
 export interface ResourceDef<T extends { id: Id }> {

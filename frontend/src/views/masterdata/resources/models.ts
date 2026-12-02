@@ -11,6 +11,7 @@ import {
   numberSequencesApi,
   suppliersApi,
 } from '@/api/masterdata'
+import { CATEGORY_TREE } from '@/utils/tree'
 import { bool, mono, ownOrInherited } from '@/components/crud/cells'
 import { defineResource } from '@/components/crud/types'
 import { numberSequenceHints } from '@/components/masterdata/numberSequenceHints'
@@ -172,6 +173,7 @@ export default defineResource<Schemas['AssetModelOut']>({
       label: 'masterdata.fields.category',
       type: 'entity',
       fetcher: categoriesApi.list,
+      tree: CATEGORY_TREE,
       display: (c: Schemas['CategoryOut']) => c.path.join(' / '),
     },
     {
@@ -217,6 +219,7 @@ export default defineResource<Schemas['AssetModelOut']>({
           type: 'entity',
           required: true,
           fetcher: categoriesApi.list,
+          tree: CATEGORY_TREE,
           display: (c: Schemas['CategoryOut']) => c.path.join(' / '),
           initial: (m: Schemas['AssetModelOut']) => ({ ...m.category, path: [m.category.name] }),
         },

@@ -11,6 +11,7 @@ import FieldLabel from '@/components/common/FieldLabel.vue'
 import { useAction } from '@/composables/useAction'
 import { useFormat } from '@/composables/useFormat'
 import type { Id } from '@/types/common'
+import { CATEGORY_TREE } from '@/utils/tree'
 
 /** Create a catalog model from a free-text line and assign it right away. */
 const props = defineProps<{
@@ -97,6 +98,7 @@ async function save() {
           <EntitySelect
             v-model="form.category"
             :fetcher="categoriesApi.list"
+            :tree="CATEGORY_TREE"
             :label="(c) => c.path.join(' / ')"
             :initial="
               item.category ? ({ ...item.category, path: [item.category.name] } as never) : null

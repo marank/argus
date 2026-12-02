@@ -28,6 +28,7 @@ import { useTableView } from '@/composables/useTableView'
 import { useAuthStore } from '@/stores/auth'
 import { categoryIcon } from '@/utils/icons'
 import { modelLabel } from '@/utils/models'
+import { CATEGORY_TREE } from '@/utils/tree'
 
 const { t } = useI18n()
 // Without the right to change consumables, the page is for viewing only.
@@ -51,6 +52,7 @@ const filters = computed<TableFilter[]>(() => [
     label: t('inventory.fields.category'),
     type: 'entity',
     fetcher: categoriesApi.list,
+    tree: CATEGORY_TREE,
     display: (c: Schemas['CategoryOut']) => c.name,
   },
   {

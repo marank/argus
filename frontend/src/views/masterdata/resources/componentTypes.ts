@@ -1,4 +1,5 @@
 import { categoriesApi, componentTypesApi } from '@/api/masterdata'
+import { CATEGORY_TREE } from '@/utils/tree'
 import type { Schemas } from '@/api/types'
 import { mono } from '@/components/crud/cells'
 import { defineResource } from '@/components/crud/types'
@@ -39,6 +40,7 @@ export default defineResource<Schemas['ComponentTypeOut']>({
           multiple: true,
           help: 'masterdata.fields.componentCategoriesHelp',
           fetcher: categoriesApi.list,
+          tree: CATEGORY_TREE,
           display: (c: { name: string; path?: string[] }) => c.path?.join(' / ') ?? c.name,
           initial: (c: Schemas['ComponentTypeOut']) => c.categories,
         },

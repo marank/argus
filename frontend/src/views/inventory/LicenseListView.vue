@@ -22,6 +22,7 @@ import type { Id } from '@/types/common'
 import { categoryIcon } from '@/utils/icons'
 import { useFeaturesStore } from '@/stores/features'
 import { useAuthStore } from '@/stores/auth'
+import { CATEGORY_TREE } from '@/utils/tree'
 
 const { t } = useI18n()
 // Without the right to change licenses, the page is for viewing only.
@@ -42,6 +43,7 @@ const filters = computed<TableFilter[]>(() => [
     label: t('inventory.fields.category'),
     type: 'entity',
     fetcher: categoriesApi.list,
+    tree: CATEGORY_TREE,
     params: { kind: 'software' },
     display: (c: Schemas['CategoryOut']) => c.path.join(' / '),
   },

@@ -243,6 +243,7 @@ async function save(another = false) {
                   :fetcher="field.fetcher"
                   :label="field.display"
                   :params="field.params"
+                  :tree="field.tree"
                   :multiple="field.multiple"
                   :initial="initialOf(field)"
                   @select="(item: any) => onSelect(field, item)"

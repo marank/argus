@@ -2,6 +2,7 @@ import type { DataTableBaseColumn } from 'naive-ui'
 import type { VNodeChild } from 'vue'
 
 import type { ListParams, Page } from '@/types/common'
+import type { TreeOptions } from '@/utils/tree'
 
 /**
  * A column of a list table. The `key` names the column in the saved view settings
@@ -49,6 +50,8 @@ export type TableFilter = {
         fetcher: (params: ListParams) => Promise<Page<any>>
         display: (item: any) => string
         params?: ListParams
+        /** Records forming a tree, e.g. categories: listed indented below their parent. */
+        tree?: TreeOptions<any>
       }
     /** Yes / no, sent as 'true' / 'false'. */
     | { type: 'boolean' }

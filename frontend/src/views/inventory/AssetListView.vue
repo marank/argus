@@ -32,6 +32,7 @@ import { useTableView } from '@/composables/useTableView'
 import { ASSET_STATUSES } from '@/types/inventory'
 import { categoryIcon } from '@/utils/icons'
 import { useAuthStore } from '@/stores/auth'
+import { CATEGORY_TREE } from '@/utils/tree'
 
 type Asset = Schemas['AssetOut']
 
@@ -294,6 +295,7 @@ const filters = computed<TableFilter[]>(() => [
     label: t('inventory.fields.category'),
     type: 'entity',
     fetcher: categoriesApi.list,
+    tree: CATEGORY_TREE,
     params: { kind: 'hardware' },
     display: (c: Schemas['CategoryOut']) => c.path.join(' / '),
   },

@@ -242,6 +242,7 @@ const groupOptions = computed(() => [
                 :fetcher="(byKey.get(key) as TableFilter & { type: 'entity' }).fetcher"
                 :label="(byKey.get(key) as TableFilter & { type: 'entity' }).display"
                 :params="(byKey.get(key) as TableFilter & { type: 'entity' }).params"
+                :tree="(byKey.get(key) as TableFilter & { type: 'entity' }).tree"
                 multiple
                 max-tag-count="responsive"
                 :placeholder="t('table.enterValue')"

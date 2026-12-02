@@ -76,7 +76,13 @@ const filters = computed<TableFilter[]>(() =>
           label: enumLabel(filter.group!, v),
         })),
       }
-    return { ...base, type: 'entity', fetcher: filter.fetcher!, display: filter.display! }
+    return {
+      ...base,
+      type: 'entity',
+      fetcher: filter.fetcher!,
+      display: filter.display!,
+      tree: filter.tree,
+    }
   }),
 )
 

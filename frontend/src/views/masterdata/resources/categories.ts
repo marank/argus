@@ -3,6 +3,7 @@ import { h } from 'vue'
 
 import { teamsApi } from '@/api/accounts'
 import { categoriesApi, numberSequencesApi } from '@/api/masterdata'
+import { CATEGORY_TREE } from '@/utils/tree'
 import type { Schemas } from '@/api/types'
 import { bool, inherited, mono, ownOrInherited, path, withIcon } from '@/components/crud/cells'
 import { defineResource } from '@/components/crud/types'
@@ -171,6 +172,7 @@ export default defineResource<Schemas['CategoryOut']>({
           label: 'masterdata.fields.parent',
           type: 'entity',
           fetcher: categoriesApi.list,
+          tree: CATEGORY_TREE,
           // The edited row's parent comes as a bare reference, without the path.
           display: (
             c: Pick<Schemas['CategoryOut'], 'name'> & Partial<Pick<Schemas['CategoryOut'], 'path'>>,
