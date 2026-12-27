@@ -87,8 +87,8 @@ export function field(placeholder: string): HTMLInputElement {
 }
 
 /**
- * jsdom has no canvas: a 2D context that accepts the drawing calls, a fixed PNG
- * export and pointer capture are enough to sign on the SignaturePad.
+ * jsdom has no canvas: a 2D context that accepts the drawing calls and a fixed PNG
+ * export are enough to sign on the SignaturePad.
  */
 export const SIGNATURE = 'data:image/png;base64,c2lnbmVk'
 export function stubCanvas() {
@@ -97,7 +97,6 @@ export function stubCanvas() {
     context as unknown as CanvasRenderingContext2D,
   )
   vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(SIGNATURE)
-  Element.prototype.setPointerCapture ??= () => {}
 }
 
 /** A stroke on the canvas: press, move, release. */
@@ -107,7 +106,10 @@ export async function drawOn(canvas: Element) {
     ['pointermove', 40],
     ['pointerup', 40],
   ] as const) {
-    canvas.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: 20, bubbles: true }))
+    // Pointer 1 is the mouse, which jsdom lets an element capture.
+    canvas.dispatchEvent(
+      new PointerEvent(type, { pointerId: 1, clientX: x, clientY: 20, bubbles: true }),
+    )
   }
   await flushPromises()
 }

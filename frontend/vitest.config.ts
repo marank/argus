@@ -7,6 +7,7 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: 'jsdom',
+      setupFiles: ['src/__tests__/setup.ts'],
       // Most of the time goes into importing Vue/Naive UI and building jsdom per file;
       // VM contexts in a few threads do that ~3x faster than isolated forks, and
       // more workers only contend with each other (measured: 6 → 32 s, 23 → 109 s).

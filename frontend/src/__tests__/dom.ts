@@ -100,7 +100,7 @@ export async function chooseMenuEntry(label: string) {
 }
 
 /**
- * jsdom lacks matchMedia, which Naive UI and the layout ask. Without a width no query
+ * Replaces jsdom's matchMedia, which Naive UI and the layout ask. Without a width no query
  * matches; with one, `min-width` / `max-width` queries answer as on such a screen.
  * Returns a function that puts the previous matchMedia back.
  */

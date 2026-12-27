@@ -17,7 +17,7 @@ import { useFeaturesStore } from '@/stores/features'
 import type { Page } from '@/types/common'
 
 import { makeSiteSettings, makeUser } from './helpers'
-import { fakeMatchMedia, hasButton } from './dom'
+import { hasButton } from './dom'
 
 type Permissions = Record<string, 'read' | 'write'>
 
@@ -52,7 +52,6 @@ export async function mountPage(
   props: Record<string, unknown> = {},
   options: { permissions?: Permissions; flags?: Record<string, boolean>; url?: string } = {},
 ) {
-  if (typeof window.matchMedia !== 'function') fakeMatchMedia()
   const pinia = createPinia()
   setActivePinia(pinia)
   useAuthStore().user = makeUser({ is_it_staff: true, permissions: options.permissions ?? {} })
